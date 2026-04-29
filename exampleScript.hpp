@@ -43,6 +43,26 @@ public:
         // someVariable = someVariable + static_cast<int>(deltaTime * 100);
     }
 
+    // Runs when an input event is triggered
+    void input(InputEvent& event) {
+        // here you can dynamic_cast the event to figure out exactly what type of event it is:
+        
+        /*
+        InputEventKey* keyEvent = dynamic_cast<InputEventKey *>(&event);
+        if(keyEvent && ... other conditions here ...) {
+            // code here
+        }        
+        */
+
+        // or you can do this if you have actions set up properly in InputRegistry:
+
+        /*
+        if(event.isActionPressed("myAction")) {
+            // code here
+        }
+        */
+    }
+
     // Physics update runs at 60fps.
     void physicsUpdate()
     {
