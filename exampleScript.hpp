@@ -70,7 +70,7 @@ public:
     }
 
     // Runs when the engine is shutdown in the main.cpp file.
-    void shutdown() 
+    void exit() 
     {
 
     }

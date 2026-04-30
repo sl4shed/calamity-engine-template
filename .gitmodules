@@ -1,0 +1,3 @@
+[submodule "vendored/calamity-engine"]
+	path = vendored/calamity-engine
+	url = https://github.com/sl4shed/calamity-engine

@@ -21,7 +21,7 @@
 #include <pspctrl.h>
 #include <pspdisplay.h>
 #include <pspgu.h>
-PSP_MODULE_INFO("Project Template", 0, 1, 0);
+PSP_MODULE_INFO("Calamity Project Template", 0, 1, 0);
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER);
 #endif
 
@@ -51,7 +51,6 @@ int main() {
     // Camera node
     std::shared_ptr<Node> cameraNode = std::make_shared<Node>("cameraNode");
     std::shared_ptr<Camera> camera = std::make_shared<Camera>();
-    cameraNode->transform.scale({3, 3});
     cameraNode->addComponent(camera);
 
     // Example animated sprite node
@@ -88,6 +87,6 @@ int main() {
     }
 #endif
 
-    // Shuts down all nodes
-    engine.shutdown();
+    // Shutsdown all nodes gracefully
+    engine.exit();
 }

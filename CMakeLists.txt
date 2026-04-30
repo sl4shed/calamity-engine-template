@@ -10,19 +10,12 @@ add_executable(${PROJECT_NAME}
 )
 
 # Link Calamity Engine
-include(FetchContent)
 target_include_directories(${PROJECT_NAME} PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
         $<INSTALL_INTERFACE:include>
 )
 
-FetchContent_Declare(
-    calamity
-    GIT_REPOSITORY https://github.com/sl4shed/calamity-engine.git
-    GIT_TAG main   # To freeze your project to a specific version of Calamity Engine, modify the GIT_TAG to a specific commit or release tag.
-)
-
-FetchContent_MakeAvailable(calamity)
+add_subdirectory(vendored/calamity-engine)
 target_link_libraries(${PROJECT_NAME} PRIVATE calamity)
 
 # Copy the assets folder to the build folder
