@@ -3,7 +3,8 @@
 #include "backend/core/definitions.hpp"
 #include "backend/services/input/input.hpp"
 #include "backend/services/audio.hpp"
-#include "backend/services/graphics.hpp"
+#include "backend/services/graphics/graphics.hpp"
+#include "backend/services/graphics/definitions.hpp"
 #include "backend/utils/logger.hpp"
 #include "backend/services/services.hpp"
 #include "backend/services/physics/physics.hpp"
@@ -39,7 +40,9 @@ int main() {
     // Initialize services and register services
     Logger::init();
 
-    graphics = new Graphics({480, 272}, "Calamity Project Template"); // 480x272 is the resolution of the Sony PSP.
+    auto window = std::make_shared<Window>("Calamity Project Template", Rect{{0, 0}, {480, 272}}); // 480x272 is the resolution of the Sony PSP
+    engine.appendWindow(window);
+    graphics = new Graphics();
     Input input;
     InputRegistry inputRegistry;
     Audio audio;
@@ -55,10 +58,11 @@ int main() {
 
     // Example animated sprite node
     std::shared_ptr<Node> node = std::make_shared<Node>();
-    std::shared_ptr<AnimatedSprite> sprite = std::make_shared<AnimatedSprite>();
+    std::shared_ptr<AnimatedSprite> sprite = std::make_shared<AnimatedSprite>(window);
 
     // Create an animation with the name "test" that renders at 2 FPS, has the size of 128x128 pixels, loops, auto plays when the sprite is initialized and uses pixel art texture scaling.
-    Animation anim = Animation("test", 5, {128, 128}, true, true, TextureScaling::PIXELART);
+    Animation anim = Animation("test", 5, {128, 128}, true, true);
+    anim.textureScaling = TextureScaling::PIXELART;
     anim.texturePath = "res://assets/frames.png";
     anim.addFrames( // Frames are really just a source rect that is applied to the sprite
         Frame({{0,   0}, {32, 32}}),
@@ -72,8 +76,8 @@ int main() {
 
     // Add all the nodes to the engine root and initialize the engine
 
-    engine.root.addChild(cameraNode);
-    engine.root.addChild(node);
+    window->root->addChild(cameraNode);
+    window->root->addChild(node);
     engine.initialize(); // it is important to do this AFTER adding nodes to the root node.
 
     //////////////////////////////////////////////////////////////////////////////////
